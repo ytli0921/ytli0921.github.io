@@ -357,6 +357,24 @@
     .badge-rep { color: var(--accent); background: var(--tint); }
     .badge-rep::before { content: "\2605"; margin-right: 4px; font-size: 0.72rem; }
 
+    /* Companion note attached to a paper */
+    .paper-note {
+      display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center;
+      gap: 2px 12px; margin-top: 12px; padding: 10px 12px 10px 14px;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--soft); color: var(--ink);
+      transition: border-color .2s ease;
+    }
+    .paper-note:hover { border-color: var(--link); text-decoration: none; }
+    .note-icon { width: 20px; height: 20px; color: var(--accent); }
+    .note-text { font-size: 0.93rem; line-height: 1.5; }
+    .note-label { color: var(--accent); font-weight: 600; margin-right: 3px; }
+    .note-desc { display: block; font-size: 0.85rem; color: var(--muted); }
+    .note-open {
+      font-size: 0.78rem; line-height: 1; padding: 5px 9px; border-radius: 6px;
+      border: 1px solid var(--line); color: var(--link); background: var(--bg); white-space: nowrap;
+    }
+    .paper-note:hover .note-open { border-color: var(--link); }
+
     /* Contact */
     .contact-card {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px;
@@ -440,6 +458,10 @@
       .edu-body::before { top: 5px; }
       .paper { grid-template-columns: 30px minmax(0, 1fr); padding: 12px 10px 12px 2px; }
       .paper .num { padding-right: 6px; }
+      .paper-note { position: relative; grid-template-columns: minmax(0, 1fr); padding: 10px 12px; }
+      .note-icon { display: none; }
+      .note-label { display: block; margin: 0 56px 2px 0; }
+      .note-open { position: absolute; top: 10px; right: 12px; }
       .empty-note { margin-left: 30px; }
       .contact-card { grid-template-columns: minmax(0, 1fr); padding: 18px; }
       .footer > div { flex-direction: column; gap: 3px; padding: 20px; }
@@ -681,6 +703,12 @@
               <p class="authors"><strong>Yongtao Li</strong>, Lihua Feng<sup class="ca" title="Corresponding author">*</sup>, Yuejian Peng</p>
               <p class="venue">Preprint, 2024.</p>
               <p class="paper-links"><span class="badge badge-rep" data-i18n="badge-rep">Representative</span><a href="https://arxiv.org/abs/2408.01709">arXiv:2408.01709</a><a href="https://arxiv.org/pdf/2408.01709">PDF</a></p>
+              <a class="paper-note" href="notes/Lovasz-Simonovits-short-proof.pdf">
+                <svg class="note-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                <span class="note-text"><span class="note-label" data-i18n="note-label">Companion note</span> A short proof of the Lovász–Simonovits theorem
+                  <span class="note-desc" data-i18n="note-ls">A two-page, self-contained proof of the classical theorem.</span></span>
+                <span class="note-open">PDF</span>
+              </a>
             </div>
           </li>
           <li class="paper" data-topic="graph rep" data-idx="3" data-rep="9">
@@ -1199,7 +1227,7 @@
   </div>
 
   <footer class="footer">
-    <div><span data-i18n="foot-copy">© 2026 Yongtao Li</span><span data-i18n="foot-upd">Last updated: November 2026</span></div>
+    <div><span data-i18n="foot-copy">© 2026 Yongtao Li</span><span data-i18n="foot-upd">Last updated: December 2026</span></div>
   </footer>
 
   <button class="to-top" type="button" aria-label="Back to top">
@@ -1325,6 +1353,8 @@
               "chip-all": "全部",
               "chip-rep": "代表作",
               "badge-rep": "代表作",
+              "note-label": "相关短文",
+              "note-ls": "经典定理的一个自足的简短证明，共两页。",
               "link-journal": "期刊版本",
               "chip-graph": "图论",
               "chip-sets": "极值集合论",
@@ -1338,7 +1368,7 @@
               "lbl-office": "办公室",
               "office": "清华大学丘成桐数学科学中心<br>双清综合楼 C656<br>北京市海淀区 100084",
               "foot-copy": "© 2026 李永涛",
-              "foot-upd": "最后更新：2026 年 11 月"
+              "foot-upd": "最后更新：2026 年 12 月"
       };
       var TITLE = { en: document.title, zh: '李永涛 | 谱图理论与极值组合' };
       var nodes = document.querySelectorAll('[data-i18n]');
