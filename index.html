@@ -412,6 +412,28 @@
     }
     .paper-note:hover .note-open { border-color: var(--link); }
 
+    /* Posters */
+    .poster-list { list-style: none; margin: 0; padding: 0; }
+    .poster-thumb {
+      display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--soft); box-shadow: var(--shadow);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    html:not([lang="zh-CN"]) .poster-thumb.zh-only { display: none; }
+    .poster-thumb img { display: block; width: 100%; height: auto; }
+    @media (hover: hover) {
+      .poster-thumb:hover { transform: translateY(-4px); border-color: var(--accent-2); box-shadow: 0 4px 10px rgba(20, 40, 60, 0.12), 0 18px 40px rgba(20, 40, 60, 0.18); }
+    }
+    .poster-cap h4 { margin: 12px 0 3px; font-size: 0.9rem; font-weight: 600; line-height: 1.42; }
+    .poster-cap h4 a { color: var(--ink); }
+    .poster-cap h4 a:hover { color: var(--link); }
+    .poster-cap p { margin: 0; }
+    .poster-venue { font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+    .poster-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; }
+    @media (max-width: 1140px) { html { scroll-padding-top: 120px; } }
+    @media (max-width: 980px) { .poster-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .poster-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } }
+
     /* Contact */
     .contact-card {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px;
@@ -458,7 +480,7 @@
       .footer > div { padding: 22px 28px; }
     }
     @media (max-width: 700px) {
-      html { scroll-padding-top: 120px; }
+      html { scroll-padding-top: 136px; }
       body { font-size: 1rem; }
       .masthead-inner { display: block; padding: 14px 16px 8px; min-height: 0; }
       .site-title { display: inline-block; margin-bottom: 6px; font-size: 1.18rem; }
@@ -533,6 +555,7 @@
         <a href="#education" data-i18n="nav-edu">Education</a>
         <a href="#preprints" data-i18n="nav-pre">Preprints</a>
         <a href="#journal-articles" data-i18n="nav-jour">Journal Articles</a>
+        <a href="#posters" data-i18n="nav-post">Posters</a>
         <a href="#contact" data-i18n="nav-contact">Contact</a>
 <button class="search-toggle" type="button"
         aria-label="Search" aria-expanded="false">
@@ -1327,6 +1350,20 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
       </section>
 
 
+      <section id="posters" aria-labelledby="posters-heading">
+        <h2 id="posters-heading"><span data-i18n="h-post">Posters</span> <span class="count">(8)</span></h2>
+        <ul class="poster-list" id="poster-list">
+          <li class="poster"><a class="poster-thumb" href="posters/Spectral-Lovasz-Simonovits-poster.pdf" aria-label="Poster: A spectral Lovász–Simonovits theorem"><img src="posters/thumbs/Spectral-Lovasz-Simonovits-poster.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: A spectral Lovász–Simonovits theorem"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2408.01709">A spectral Lovász–Simonovits theorem</a></h4><p class="poster-venue">Preprint, 2024</p></div></li>
+          <li class="poster"><a class="poster-thumb en-only" href="posters/Entropy-bridge-Turan-poster-en.pdf" aria-label="Poster: An entropy bridge from weighted to spectral Turán theorems"><img src="posters/thumbs/Entropy-bridge-Turan-poster-en.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: An entropy bridge from weighted to spectral Turán theorems"></a><a class="poster-thumb zh-only" lang="zh-CN" href="posters/Entropy-bridge-Turan-poster-zh.pdf" aria-label="Poster: An entropy bridge from weighted to spectral Turán theorems"><img src="posters/thumbs/Entropy-bridge-Turan-poster-zh.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: An entropy bridge from weighted to spectral Turán theorems"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2608.24388">An entropy bridge from weighted to spectral Turán theorems</a></h4><p class="poster-venue">Preprint, 2026</p></div></li>
+          <li class="poster"><a class="poster-thumb en-only" href="posters/Nosal-supersaturation-poster-en.pdf" aria-label="Poster: Supersaturation in Nosal graphs: Triangles and books"><img src="posters/thumbs/Nosal-supersaturation-poster-en.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Supersaturation in Nosal graphs: Triangles and books"></a><a class="poster-thumb zh-only" lang="zh-CN" href="posters/Nosal-supersaturation-poster-zh.pdf" aria-label="Poster: Supersaturation in Nosal graphs: Triangles and books"><img src="posters/thumbs/Nosal-supersaturation-poster-zh.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Supersaturation in Nosal graphs: Triangles and books"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2607.16746">Supersaturation in Nosal graphs: Triangles and books</a></h4><p class="poster-venue">Preprint, 2026</p></div></li>
+          <li class="poster"><a class="poster-thumb" href="posters/Signless-Laplacian-Turan-poster.pdf" aria-label="Poster: Some Turán-type results for the signless Laplacian spectral radius"><img src="posters/thumbs/Signless-Laplacian-Turan-poster.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Some Turán-type results for the signless Laplacian spectral radius"></a><div class="poster-cap"><h4><a href="https://doi.org/10.1016/j.ejc.2026.104373">Some Turán-type results for the signless Laplacian spectral radius</a></h4><p class="poster-venue">European J. Combin., 2026</p></div></li>
+          <li class="poster"><a class="poster-thumb" href="posters/Nosal-books-4-cycles-poster.pdf" aria-label="Poster: More on Nosal’s spectral theorem: Books and 4-cycles"><img src="posters/thumbs/Nosal-books-4-cycles-poster.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: More on Nosal’s spectral theorem: Books and 4-cycles"></a><div class="poster-cap"><h4><a href="https://doi.org/10.1016/j.jctb.2026.03.005">More on Nosal’s spectral theorem: Books and <span class=nw>4-cycles</span></a></h4><p class="poster-venue">J. Combin. Theory Ser. B, 2026</p></div></li>
+          <li class="poster"><a class="poster-thumb" href="posters/Edge-spectral-Erdos-Stone-Simonovits-poster.pdf" aria-label="Poster: An edge-spectral Erdős–Stone–Simonovits theorem and its stability"><img src="posters/thumbs/Edge-spectral-Erdos-Stone-Simonovits-poster.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: An edge-spectral Erdős–Stone–Simonovits theorem and its stability"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2508.15271">An <span class=nw>edge-spectral</span> Erdős–Stone–Simonovits theorem and its stability</a></h4><p class="poster-venue">Preprint, 2025</p></div></li>
+          <li class="poster"><a class="poster-thumb" href="posters/Edge-spectral-Turan-color-critical-poster.pdf" aria-label="Poster: Edge-spectral Turán theorems for color-critical graphs with applications"><img src="posters/thumbs/Edge-spectral-Turan-color-critical-poster.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Edge-spectral Turán theorems for color-critical graphs with applications"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2511.15431">Edge-spectral Turán theorems for color-critical graphs with applications</a></h4><p class="poster-venue">SIAM J. Discrete Math., 2026</p></div></li>
+          <li class="poster"><a class="poster-thumb en-only" href="posters/Spectral-Sidorenko-poster-en.pdf" aria-label="Poster: Spectral Sidorenko inequalities and edge-spectral supersaturation"><img src="posters/thumbs/Spectral-Sidorenko-poster-en.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Spectral Sidorenko inequalities and edge-spectral supersaturation"></a><a class="poster-thumb zh-only" lang="zh-CN" href="posters/Spectral-Sidorenko-poster-zh.pdf" aria-label="Poster: Spectral Sidorenko inequalities and edge-spectral supersaturation"><img src="posters/thumbs/Spectral-Sidorenko-poster-zh.webp" width="480" height="720" loading="lazy" decoding="async" alt="Poster of the paper: Spectral Sidorenko inequalities and edge-spectral supersaturation"></a><div class="poster-cap"><h4><a href="https://arxiv.org/abs/2605.26614">Spectral Sidorenko inequalities and <span class=nw>edge-spectral</span> supersaturation</a></h4><p class="poster-venue">Preprint, 2026</p></div></li>
+        </ul>
+      </section>
+
       <section id="contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading" data-i18n="h-contact">Contact</h2>
         <div class="contact-card">
@@ -1438,6 +1475,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
               "nav-edu": "教育经历",
               "nav-pre": "预印本",
               "nav-jour": "期刊论文",
+              "nav-post": "海报",
+              "h-post": "论文海报",
               "nav-contact": "联系方式",
               "role": "博士后",
               "affil": "清华大学<br><a href=\"https://ymsc.tsinghua.edu.cn/\">丘成桐数学科学中心</a>",
